@@ -21,8 +21,8 @@ export class PrismaProjectRepository implements ProjectRepository {
       orderBy: { createdAt: "desc" },
     });
 
-    return projects.map(({ id, name, description, githubUrl, language, submittedBy, intent, courseCode, courseName }) => ({
-      id, name, description, githubUrl, language, submittedBy, intent, courseCode, courseName,
+    return projects.map(({ id, name, description, githubUrl, language, submittedBy, submittedById, intent, courseCode, courseName }) => ({
+      id, name, description, githubUrl, language, submittedBy, submittedById, intent, courseCode, courseName,
     }));
   }
 

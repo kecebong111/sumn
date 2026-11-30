@@ -14,13 +14,16 @@ model Project {
   description String   @db.Text
   githubUrl   String   @db.VarChar(500)
   language    String   @db.VarChar(50)
-  submittedBy String   @db.VarChar(100)
+  submittedBy   String   @db.VarChar(100)
+  submittedById String? @db.Text
   createdAt   DateTime @default(now())
   intent      String   @default("SHOWCASE") @db.VarChar(30)
   courseCode  String?  @db.VarChar(30)
   courseName  String?  @db.VarChar(160)
+  submitter   User?    @relation(fields: [submittedById], references: [id], onDelete: SetNull)
 
   @@index([language])
+  @@index([submittedById])
   @@index([courseCode])
   @@index([intent])
   @@index([createdAt])
@@ -33,6 +36,7 @@ model User {
   passwordHash String    @db.VarChar(255)
   createdAt    DateTime  @default(now())
   sessions     Session[]
+  projects     Project[]
 }
 
 model Session {

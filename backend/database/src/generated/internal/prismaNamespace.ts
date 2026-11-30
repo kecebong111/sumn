@@ -680,6 +680,7 @@ export const ProjectScalarFieldEnum = {
   githubUrl: 'githubUrl',
   language: 'language',
   submittedBy: 'submittedBy',
+  submittedById: 'submittedById',
   createdAt: 'createdAt',
   intent: 'intent',
   courseCode: 'courseCode',

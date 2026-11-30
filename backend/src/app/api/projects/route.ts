@@ -75,6 +75,7 @@ export async function POST(request: NextRequest) {
       githubUrl: input.githubUrl as string,
       language: input.language as string,
       submittedBy: user.username,
+      submittedById: user.id,
       intent: intent?.value ?? "",
       courseCode: course?.code ?? null,
       courseName: course ? `S${course.semester} · ${course.name}` : null,

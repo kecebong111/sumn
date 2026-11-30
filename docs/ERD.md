@@ -5,6 +5,7 @@ This diagram documents the `User`, `Session`, and `Project` models defined in [`
 ```mermaid
 erDiagram
     User ||--o{ Session : has
+    User o|--o{ Project : submits
 
     User {
         String id PK "cuid()"
@@ -28,6 +29,7 @@ erDiagram
         String githubUrl "VarChar(500)"
         String language "VarChar(50)"
         String submittedBy "VarChar(100), username snapshot"
+        String submittedById FK "optional TEXT, references User.id"
         DateTime createdAt "default now()"
         String intent "default SHOWCASE, VarChar(30)"
         String courseCode "optional, VarChar(30)"
@@ -55,7 +57,8 @@ erDiagram
 | Project | `description` | `String @db.Text` | — |
 | Project | `githubUrl` | `String @db.VarChar(500)` | — |
 | Project | `language` | `String @db.VarChar(50)` | — |
-| Project | `submittedBy` | `String @db.VarChar(100)` | Username snapshot string; **not a foreign key** |
+| Project | `submittedBy` | `String @db.VarChar(100)` | Username snapshot preserved as attribution |
+| Project | `submittedById` | `String? @db.Text` | Optional foreign key to `User.id`; null when submitter account is deleted |
 | Project | `createdAt` | `DateTime` | `now()` |
 | Project | `intent` | `String @db.VarChar(30)` | `"SHOWCASE"` |
 | Project | `courseCode` | `String? @db.VarChar(30)` | Optional; no default |
@@ -64,6 +67,7 @@ erDiagram
 ## Relationships and indexes
 
 - **User → Session:** one `User` may have zero or many `Session` rows; each `Session` belongs to exactly one `User` through `Session.userId` → `User.id`. Deleting a user cascades to their sessions (`onDelete: Cascade`).
-- **Project:** no relations to `User` or `Session` are declared. In particular, `Project.submittedBy` stores a username snapshot string and has no foreign-key relationship.
+- **User → Project:** a user may submit zero or many projects. A project may have no linked user after account deletion; `Project.submittedById` references `User.id` and uses `onDelete: SetNull`.
+- `Project.submittedBy` remains a username snapshot for display and attribution, while `submittedById` is the normalized foreign key used for relational integrity.
 - **Unique constraints:** `User.username` and `User.email` are unique. The primary keys (`User.id`, `Session.id`, `Project.id`) are also unique.
-- **Indexes:** `Session(userId)`, `Session(expiresAt)`, `Project(language)`, `Project(courseCode)`, `Project(intent)`, and `Project(createdAt)`.
+- **Indexes:** `Session(userId)`, `Session(expiresAt)`, `Project(language)`, `Project(submittedById)`, `Project(courseCode)`, `Project(intent)`, and `Project(createdAt)`.

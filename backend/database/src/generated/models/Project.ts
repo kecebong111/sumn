@@ -31,6 +31,7 @@ export type ProjectMinAggregateOutputType = {
   githubUrl: string | null
   language: string | null
   submittedBy: string | null
+  submittedById: string | null
   createdAt: Date | null
   intent: string | null
   courseCode: string | null
@@ -44,6 +45,7 @@ export type ProjectMaxAggregateOutputType = {
   githubUrl: string | null
   language: string | null
   submittedBy: string | null
+  submittedById: string | null
   createdAt: Date | null
   intent: string | null
   courseCode: string | null
@@ -57,6 +59,7 @@ export type ProjectCountAggregateOutputType = {
   githubUrl: number
   language: number
   submittedBy: number
+  submittedById: number
   createdAt: number
   intent: number
   courseCode: number
@@ -72,6 +75,7 @@ export type ProjectMinAggregateInputType = {
   githubUrl?: true
   language?: true
   submittedBy?: true
+  submittedById?: true
   createdAt?: true
   intent?: true
   courseCode?: true
@@ -85,6 +89,7 @@ export type ProjectMaxAggregateInputType = {
   githubUrl?: true
   language?: true
   submittedBy?: true
+  submittedById?: true
   createdAt?: true
   intent?: true
   courseCode?: true
@@ -98,6 +103,7 @@ export type ProjectCountAggregateInputType = {
   githubUrl?: true
   language?: true
   submittedBy?: true
+  submittedById?: true
   createdAt?: true
   intent?: true
   courseCode?: true
@@ -184,6 +190,7 @@ export type ProjectGroupByOutputType = {
   githubUrl: string
   language: string
   submittedBy: string
+  submittedById: string | null
   createdAt: Date
   intent: string
   courseCode: string | null
@@ -218,10 +225,12 @@ export type ProjectWhereInput = {
   githubUrl?: Prisma.StringFilter<"Project"> | string
   language?: Prisma.StringFilter<"Project"> | string
   submittedBy?: Prisma.StringFilter<"Project"> | string
+  submittedById?: Prisma.StringNullableFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   intent?: Prisma.StringFilter<"Project"> | string
   courseCode?: Prisma.StringNullableFilter<"Project"> | string | null
   courseName?: Prisma.StringNullableFilter<"Project"> | string | null
+  submitter?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type ProjectOrderByWithRelationInput = {
@@ -231,10 +240,12 @@ export type ProjectOrderByWithRelationInput = {
   githubUrl?: Prisma.SortOrder
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   intent?: Prisma.SortOrder
   courseCode?: Prisma.SortOrderInput | Prisma.SortOrder
   courseName?: Prisma.SortOrderInput | Prisma.SortOrder
+  submitter?: Prisma.UserOrderByWithRelationInput
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -247,10 +258,12 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   githubUrl?: Prisma.StringFilter<"Project"> | string
   language?: Prisma.StringFilter<"Project"> | string
   submittedBy?: Prisma.StringFilter<"Project"> | string
+  submittedById?: Prisma.StringNullableFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   intent?: Prisma.StringFilter<"Project"> | string
   courseCode?: Prisma.StringNullableFilter<"Project"> | string | null
   courseName?: Prisma.StringNullableFilter<"Project"> | string | null
+  submitter?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type ProjectOrderByWithAggregationInput = {
@@ -260,6 +273,7 @@ export type ProjectOrderByWithAggregationInput = {
   githubUrl?: Prisma.SortOrder
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   intent?: Prisma.SortOrder
   courseCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -279,6 +293,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   githubUrl?: Prisma.StringWithAggregatesFilter<"Project"> | string
   language?: Prisma.StringWithAggregatesFilter<"Project"> | string
   submittedBy?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  submittedById?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   intent?: Prisma.StringWithAggregatesFilter<"Project"> | string
   courseCode?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
@@ -296,6 +311,7 @@ export type ProjectCreateInput = {
   intent?: string
   courseCode?: string | null
   courseName?: string | null
+  submitter?: Prisma.UserCreateNestedOneWithoutProjectsInput
 }
 
 export type ProjectUncheckedCreateInput = {
@@ -305,6 +321,7 @@ export type ProjectUncheckedCreateInput = {
   githubUrl: string
   language: string
   submittedBy: string
+  submittedById?: string | null
   createdAt?: Date | string
   intent?: string
   courseCode?: string | null
@@ -322,6 +339,7 @@ export type ProjectUpdateInput = {
   intent?: Prisma.StringFieldUpdateOperationsInput | string
   courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submitter?: Prisma.UserUpdateOneWithoutProjectsNestedInput
 }
 
 export type ProjectUncheckedUpdateInput = {
@@ -331,6 +349,7 @@ export type ProjectUncheckedUpdateInput = {
   githubUrl?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   submittedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intent?: Prisma.StringFieldUpdateOperationsInput | string
   courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -344,6 +363,7 @@ export type ProjectCreateManyInput = {
   githubUrl: string
   language: string
   submittedBy: string
+  submittedById?: string | null
   createdAt?: Date | string
   intent?: string
   courseCode?: string | null
@@ -370,6 +390,7 @@ export type ProjectUncheckedUpdateManyInput = {
   githubUrl?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   submittedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intent?: Prisma.StringFieldUpdateOperationsInput | string
   courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -383,6 +404,7 @@ export type ProjectCountOrderByAggregateInput = {
   githubUrl?: Prisma.SortOrder
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   intent?: Prisma.SortOrder
   courseCode?: Prisma.SortOrder
@@ -396,6 +418,7 @@ export type ProjectMaxOrderByAggregateInput = {
   githubUrl?: Prisma.SortOrder
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   intent?: Prisma.SortOrder
   courseCode?: Prisma.SortOrder
@@ -409,10 +432,21 @@ export type ProjectMinOrderByAggregateInput = {
   githubUrl?: Prisma.SortOrder
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   intent?: Prisma.SortOrder
   courseCode?: Prisma.SortOrder
   courseName?: Prisma.SortOrder
+}
+
+export type ProjectListRelationFilter = {
+  every?: Prisma.ProjectWhereInput
+  some?: Prisma.ProjectWhereInput
+  none?: Prisma.ProjectWhereInput
+}
+
+export type ProjectOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -427,6 +461,169 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type ProjectCreateNestedManyWithoutSubmitterInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutSubmitterInput, Prisma.ProjectUncheckedCreateWithoutSubmitterInput> | Prisma.ProjectCreateWithoutSubmitterInput[] | Prisma.ProjectUncheckedCreateWithoutSubmitterInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutSubmitterInput | Prisma.ProjectCreateOrConnectWithoutSubmitterInput[]
+  createMany?: Prisma.ProjectCreateManySubmitterInputEnvelope
+  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+}
+
+export type ProjectUncheckedCreateNestedManyWithoutSubmitterInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutSubmitterInput, Prisma.ProjectUncheckedCreateWithoutSubmitterInput> | Prisma.ProjectCreateWithoutSubmitterInput[] | Prisma.ProjectUncheckedCreateWithoutSubmitterInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutSubmitterInput | Prisma.ProjectCreateOrConnectWithoutSubmitterInput[]
+  createMany?: Prisma.ProjectCreateManySubmitterInputEnvelope
+  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+}
+
+export type ProjectUpdateManyWithoutSubmitterNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutSubmitterInput, Prisma.ProjectUncheckedCreateWithoutSubmitterInput> | Prisma.ProjectCreateWithoutSubmitterInput[] | Prisma.ProjectUncheckedCreateWithoutSubmitterInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutSubmitterInput | Prisma.ProjectCreateOrConnectWithoutSubmitterInput[]
+  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutSubmitterInput | Prisma.ProjectUpsertWithWhereUniqueWithoutSubmitterInput[]
+  createMany?: Prisma.ProjectCreateManySubmitterInputEnvelope
+  set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+  disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+  delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutSubmitterInput | Prisma.ProjectUpdateWithWhereUniqueWithoutSubmitterInput[]
+  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutSubmitterInput | Prisma.ProjectUpdateManyWithWhereWithoutSubmitterInput[]
+  deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
+}
+
+export type ProjectUncheckedUpdateManyWithoutSubmitterNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutSubmitterInput, Prisma.ProjectUncheckedCreateWithoutSubmitterInput> | Prisma.ProjectCreateWithoutSubmitterInput[] | Prisma.ProjectUncheckedCreateWithoutSubmitterInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutSubmitterInput | Prisma.ProjectCreateOrConnectWithoutSubmitterInput[]
+  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutSubmitterInput | Prisma.ProjectUpsertWithWhereUniqueWithoutSubmitterInput[]
+  createMany?: Prisma.ProjectCreateManySubmitterInputEnvelope
+  set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+  disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+  delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
+  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutSubmitterInput | Prisma.ProjectUpdateWithWhereUniqueWithoutSubmitterInput[]
+  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutSubmitterInput | Prisma.ProjectUpdateManyWithWhereWithoutSubmitterInput[]
+  deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
+}
+
+export type ProjectCreateWithoutSubmitterInput = {
+  id?: string
+  name: string
+  description: string
+  githubUrl: string
+  language: string
+  submittedBy: string
+  createdAt?: Date | string
+  intent?: string
+  courseCode?: string | null
+  courseName?: string | null
+}
+
+export type ProjectUncheckedCreateWithoutSubmitterInput = {
+  id?: string
+  name: string
+  description: string
+  githubUrl: string
+  language: string
+  submittedBy: string
+  createdAt?: Date | string
+  intent?: string
+  courseCode?: string | null
+  courseName?: string | null
+}
+
+export type ProjectCreateOrConnectWithoutSubmitterInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutSubmitterInput, Prisma.ProjectUncheckedCreateWithoutSubmitterInput>
+}
+
+export type ProjectCreateManySubmitterInputEnvelope = {
+  data: Prisma.ProjectCreateManySubmitterInput | Prisma.ProjectCreateManySubmitterInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProjectUpsertWithWhereUniqueWithoutSubmitterInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutSubmitterInput, Prisma.ProjectUncheckedUpdateWithoutSubmitterInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutSubmitterInput, Prisma.ProjectUncheckedCreateWithoutSubmitterInput>
+}
+
+export type ProjectUpdateWithWhereUniqueWithoutSubmitterInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutSubmitterInput, Prisma.ProjectUncheckedUpdateWithoutSubmitterInput>
+}
+
+export type ProjectUpdateManyWithWhereWithoutSubmitterInput = {
+  where: Prisma.ProjectScalarWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutSubmitterInput>
+}
+
+export type ProjectScalarWhereInput = {
+  AND?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
+  OR?: Prisma.ProjectScalarWhereInput[]
+  NOT?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
+  id?: Prisma.StringFilter<"Project"> | string
+  name?: Prisma.StringFilter<"Project"> | string
+  description?: Prisma.StringFilter<"Project"> | string
+  githubUrl?: Prisma.StringFilter<"Project"> | string
+  language?: Prisma.StringFilter<"Project"> | string
+  submittedBy?: Prisma.StringFilter<"Project"> | string
+  submittedById?: Prisma.StringNullableFilter<"Project"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  intent?: Prisma.StringFilter<"Project"> | string
+  courseCode?: Prisma.StringNullableFilter<"Project"> | string | null
+  courseName?: Prisma.StringNullableFilter<"Project"> | string | null
+}
+
+export type ProjectCreateManySubmitterInput = {
+  id?: string
+  name: string
+  description: string
+  githubUrl: string
+  language: string
+  submittedBy: string
+  createdAt?: Date | string
+  intent?: string
+  courseCode?: string | null
+  courseName?: string | null
+}
+
+export type ProjectUpdateWithoutSubmitterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  githubUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  intent?: Prisma.StringFieldUpdateOperationsInput | string
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ProjectUncheckedUpdateWithoutSubmitterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  githubUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  intent?: Prisma.StringFieldUpdateOperationsInput | string
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ProjectUncheckedUpdateManyWithoutSubmitterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  githubUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  intent?: Prisma.StringFieldUpdateOperationsInput | string
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -436,10 +633,12 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   githubUrl?: boolean
   language?: boolean
   submittedBy?: boolean
+  submittedById?: boolean
   createdAt?: boolean
   intent?: boolean
   courseCode?: boolean
   courseName?: boolean
+  submitter?: boolean | Prisma.Project$submitterArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -449,10 +648,12 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   githubUrl?: boolean
   language?: boolean
   submittedBy?: boolean
+  submittedById?: boolean
   createdAt?: boolean
   intent?: boolean
   courseCode?: boolean
   courseName?: boolean
+  submitter?: boolean | Prisma.Project$submitterArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -462,10 +663,12 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   githubUrl?: boolean
   language?: boolean
   submittedBy?: boolean
+  submittedById?: boolean
   createdAt?: boolean
   intent?: boolean
   courseCode?: boolean
   courseName?: boolean
+  submitter?: boolean | Prisma.Project$submitterArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectScalar = {
@@ -475,17 +678,29 @@ export type ProjectSelectScalar = {
   githubUrl?: boolean
   language?: boolean
   submittedBy?: boolean
+  submittedById?: boolean
   createdAt?: boolean
   intent?: boolean
   courseCode?: boolean
   courseName?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "githubUrl" | "language" | "submittedBy" | "createdAt" | "intent" | "courseCode" | "courseName", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "githubUrl" | "language" | "submittedBy" | "submittedById" | "createdAt" | "intent" | "courseCode" | "courseName", ExtArgs["result"]["project"]>
+export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  submitter?: boolean | Prisma.Project$submitterArgs<ExtArgs>
+}
+export type ProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  submitter?: boolean | Prisma.Project$submitterArgs<ExtArgs>
+}
+export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  submitter?: boolean | Prisma.Project$submitterArgs<ExtArgs>
+}
 
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
-  objects: {}
+  objects: {
+    submitter: Prisma.$UserPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
@@ -493,6 +708,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     githubUrl: string
     language: string
     submittedBy: string
+    submittedById: string | null
     createdAt: Date
     intent: string
     courseCode: string | null
@@ -891,6 +1107,7 @@ readonly fields: ProjectFieldRefs;
  */
 export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  submitter<T extends Prisma.Project$submitterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$submitterArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -926,6 +1143,7 @@ export interface ProjectFieldRefs {
   readonly githubUrl: Prisma.FieldRef<"Project", 'String'>
   readonly language: Prisma.FieldRef<"Project", 'String'>
   readonly submittedBy: Prisma.FieldRef<"Project", 'String'>
+  readonly submittedById: Prisma.FieldRef<"Project", 'String'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly intent: Prisma.FieldRef<"Project", 'String'>
   readonly courseCode: Prisma.FieldRef<"Project", 'String'>
@@ -947,6 +1165,10 @@ export type ProjectFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * Filter, which Project to fetch.
    */
   where: Prisma.ProjectWhereUniqueInput
@@ -965,6 +1187,10 @@ export type ProjectFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * Filter, which Project to fetch.
    */
   where: Prisma.ProjectWhereUniqueInput
@@ -982,6 +1208,10 @@ export type ProjectFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Project
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
   /**
    * Filter, which Project to fetch.
    */
@@ -1031,6 +1261,10 @@ export type ProjectFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * Filter, which Project to fetch.
    */
   where?: Prisma.ProjectWhereInput
@@ -1079,6 +1313,10 @@ export type ProjectFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * Filter, which Projects to fetch.
    */
   where?: Prisma.ProjectWhereInput
@@ -1122,6 +1360,10 @@ export type ProjectCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * The data needed to create a Project.
    */
   data: Prisma.XOR<Prisma.ProjectCreateInput, Prisma.ProjectUncheckedCreateInput>
@@ -1155,6 +1397,10 @@ export type ProjectCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.ProjectCreateManyInput | Prisma.ProjectCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1169,6 +1415,10 @@ export type ProjectUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Project
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
   /**
    * The data needed to update a Project.
    */
@@ -1221,6 +1471,10 @@ export type ProjectUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Projects to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1235,6 +1489,10 @@ export type ProjectUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Project
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
   /**
    * The filter to search for the Project to update in case it exists.
    */
@@ -1262,6 +1520,10 @@ export type ProjectDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * Filter which Project to delete.
    */
   where: Prisma.ProjectWhereUniqueInput
@@ -1282,6 +1544,25 @@ export type ProjectDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Project.submitter
+ */
+export type Project$submitterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
  * Project without action
  */
 export type ProjectDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1293,4 +1574,8 @@ export type ProjectDefaultArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Project
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
 }
