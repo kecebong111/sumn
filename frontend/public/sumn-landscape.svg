@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="900" y1="0" x2="900" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#9CC8D4"/><stop offset=".56" stop-color="#D6E8D9"/><stop offset="1" stop-color="#F7F0D9"/></linearGradient>
+    <linearGradient id="mountain" x1="1000" y1="180" x2="1000" y2="710" gradientUnits="userSpaceOnUse"><stop stop-color="#75958A"/><stop offset="1" stop-color="#315E50"/></linearGradient>
+    <linearGradient id="water" x1="650" y1="520" x2="650" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#A9D9D1"/><stop offset="1" stop-color="#72B8B0"/></linearGradient>
+    <linearGradient id="sun" x1="1500" y1="190" x2="1500" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#E7B259"/><stop offset="1" stop-color="#D77B43"/></linearGradient>
+    <pattern id="grain" width="56" height="56" patternUnits="userSpaceOnUse"><circle cx="8" cy="10" r="1" fill="#fff" fill-opacity=".18"/><circle cx="37" cy="29" r="1.2" fill="#315E50" fill-opacity=".08"/><circle cx="23" cy="48" r=".8" fill="#fff" fill-opacity=".2"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1800v1000H0z"/>
+  <g fill="#fff9e9" fill-opacity=".62">
+    <path d="M170 210c0-30 24-54 54-54 20 0 37 11 47 28 8-7 18-11 30-11 25 0 45 20 45 45 0 2 0 5-1 7H171c-1-5-1-10-1-15Z"/>
+    <path d="M1050 150c0-23 19-42 42-42 16 0 29 9 36 22 6-6 15-9 23-9 20 0 36 16 36 36v7h-136c-1-4-1-9-1-14Z"/>
+  </g>
+  <circle cx="1502" cy="310" r="124" fill="url(#sun)"/>
+  <path d="M0 425c134-65 231-56 343-7 91 40 155 40 247 0 102-45 194-41 299 5 84 37 154 38 244-2 101-44 212-51 338 5 108 47 205 40 329-17v591H0V425Z" fill="#C8D8C0"/>
+  <path d="m503 555 304-314 106 111 165-216 385 419H503Z" fill="url(#mountain)"/>
+  <path d="m807 241 106 111 165-216 113 123-108-39-51 47-58-17-75 75-61-26-31 26-47-84-42 33-56-33Z" fill="#E7E4CE"/>
+  <path d="M0 614c123-70 210-72 341-31 109 34 195 23 299-24 129-58 253-40 375 15 128 57 230 43 347-4 169-68 294-54 438 25v405H0V614Z" fill="#8DAD87"/>
+  <path d="M0 702c167-81 285-74 421-15 123 53 214 47 345-19 128-64 249-52 369 10 125 64 252 60 389-3 107-49 190-57 276-34v359H0V702Z" fill="#4F806C"/>
+  <path d="M0 780c174-68 298-51 427 14 138 69 262 72 411 4 153-70 267-69 424 2 169 76 350 68 538-29v229H0V780Z" fill="#315E50"/>
+  <path d="M0 842c197-55 323-30 466 45 150 79 275 88 436 14 170-78 295-80 458-3 154 72 301 76 440 31v71H0v-158Z" fill="#D5C482"/>
+  <path d="M0 870c176-42 301-20 443 55 161 85 297 87 459 14 168-76 295-83 456-9 160 73 305 84 442 45v25H0v-130Z" fill="url(#water)"/>
+  <path d="M190 889c106-13 190-3 274 29m56 15c94 10 171 1 263-29m123-21c96-17 175-6 250 22m74 17c105 12 208 0 298-29" stroke="#fff3cf" stroke-width="7" stroke-linecap="round" stroke-opacity=".6"/>
+  <path d="M63 742c166-61 278-42 417 19m-383 33c141-51 228-36 342 17m842-40c162-63 296-51 455 12m-480 44c149-49 263-35 388 12" stroke="#E9DEA9" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <g transform="translate(1250 545)">
+    <path d="M72 215V104h212v111" fill="#F5E9C8" stroke="#A94E39" stroke-width="12"/>
+    <path d="M43 108h270L178 30 43 108Z" fill="#315E50" stroke="#C99643" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M85 154h36v47H85zm151 0h36v47h-36z" fill="#315E50"/>
+    <path d="M148 151h61v64h-61z" fill="#244A40"/>
+    <path d="M54 218h249" stroke="#C99643" stroke-width="10" stroke-linecap="round"/>
+    <path d="M110 83 178 43l70 40" stroke="#E5B65D" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g stroke="#244A40" stroke-width="12" stroke-linecap="round">
+    <path d="M167 927c12-115 29-184 56-263m-20 103-75-50m100 5 72-61m-93 120-88-14m122-59 84-23"/>
+    <path d="M1580 930c-4-123-20-196-54-268m27 94 78-54m-104 13-67-64m85 123 83-21m-111-48-76-27"/>
+  </g>
+  <g fill="#A74836">
+    <path d="M273 279c20-27 40-27 60 0-20 28-40 28-60 0Zm14-19c27 19 27 39 0 60-28-21-28-41 0-60Zm1318 97c17-24 35-24 52 0-17 24-35 24-52 0Zm12-17c24 16 24 34 0 51-23-17-23-35 0-51Z"/>
+  </g>
+  <path fill="url(#grain)" d="M0 0h1800v1000H0z"/>
+</svg>

@@ -17,5 +17,5 @@ export function LogoutButton() {
     }
   }
 
-  return <button type="button" onClick={logout} disabled={pending} className="min-h-11 text-sm text-[#a4a79e] underline-offset-4 hover:text-white hover:underline disabled:cursor-not-allowed disabled:opacity-60">{pending ? "Logging out…" : "Log out"}</button>;
+  return <button type="button" onClick={logout} disabled={pending} className="min-h-11 text-sm text-[#456255] underline-offset-4 hover:text-[#8d482e] hover:underline disabled:cursor-not-allowed disabled:opacity-60">{pending ? "Logging out…" : "Log out"}</button>;
 }

@@ -32,6 +32,9 @@ export type ProjectMinAggregateOutputType = {
   language: string | null
   submittedBy: string | null
   createdAt: Date | null
+  intent: string | null
+  courseCode: string | null
+  courseName: string | null
 }
 
 export type ProjectMaxAggregateOutputType = {
@@ -42,6 +45,9 @@ export type ProjectMaxAggregateOutputType = {
   language: string | null
   submittedBy: string | null
   createdAt: Date | null
+  intent: string | null
+  courseCode: string | null
+  courseName: string | null
 }
 
 export type ProjectCountAggregateOutputType = {
@@ -52,6 +58,9 @@ export type ProjectCountAggregateOutputType = {
   language: number
   submittedBy: number
   createdAt: number
+  intent: number
+  courseCode: number
+  courseName: number
   _all: number
 }
 
@@ -64,6 +73,9 @@ export type ProjectMinAggregateInputType = {
   language?: true
   submittedBy?: true
   createdAt?: true
+  intent?: true
+  courseCode?: true
+  courseName?: true
 }
 
 export type ProjectMaxAggregateInputType = {
@@ -74,6 +86,9 @@ export type ProjectMaxAggregateInputType = {
   language?: true
   submittedBy?: true
   createdAt?: true
+  intent?: true
+  courseCode?: true
+  courseName?: true
 }
 
 export type ProjectCountAggregateInputType = {
@@ -84,6 +99,9 @@ export type ProjectCountAggregateInputType = {
   language?: true
   submittedBy?: true
   createdAt?: true
+  intent?: true
+  courseCode?: true
+  courseName?: true
   _all?: true
 }
 
@@ -167,6 +185,9 @@ export type ProjectGroupByOutputType = {
   language: string
   submittedBy: string
   createdAt: Date
+  intent: string
+  courseCode: string | null
+  courseName: string | null
   _count: ProjectCountAggregateOutputType | null
   _min: ProjectMinAggregateOutputType | null
   _max: ProjectMaxAggregateOutputType | null
@@ -198,6 +219,9 @@ export type ProjectWhereInput = {
   language?: Prisma.StringFilter<"Project"> | string
   submittedBy?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  intent?: Prisma.StringFilter<"Project"> | string
+  courseCode?: Prisma.StringNullableFilter<"Project"> | string | null
+  courseName?: Prisma.StringNullableFilter<"Project"> | string | null
 }
 
 export type ProjectOrderByWithRelationInput = {
@@ -208,6 +232,9 @@ export type ProjectOrderByWithRelationInput = {
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  intent?: Prisma.SortOrder
+  courseCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  courseName?: Prisma.SortOrderInput | Prisma.SortOrder
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -221,6 +248,9 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   language?: Prisma.StringFilter<"Project"> | string
   submittedBy?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  intent?: Prisma.StringFilter<"Project"> | string
+  courseCode?: Prisma.StringNullableFilter<"Project"> | string | null
+  courseName?: Prisma.StringNullableFilter<"Project"> | string | null
 }, "id">
 
 export type ProjectOrderByWithAggregationInput = {
@@ -231,6 +261,9 @@ export type ProjectOrderByWithAggregationInput = {
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  intent?: Prisma.SortOrder
+  courseCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  courseName?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
   _max?: Prisma.ProjectMaxOrderByAggregateInput
   _min?: Prisma.ProjectMinOrderByAggregateInput
@@ -247,6 +280,9 @@ export type ProjectScalarWhereWithAggregatesInput = {
   language?: Prisma.StringWithAggregatesFilter<"Project"> | string
   submittedBy?: Prisma.StringWithAggregatesFilter<"Project"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
+  intent?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  courseCode?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  courseName?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
 }
 
 export type ProjectCreateInput = {
@@ -257,6 +293,9 @@ export type ProjectCreateInput = {
   language: string
   submittedBy: string
   createdAt?: Date | string
+  intent?: string
+  courseCode?: string | null
+  courseName?: string | null
 }
 
 export type ProjectUncheckedCreateInput = {
@@ -267,6 +306,9 @@ export type ProjectUncheckedCreateInput = {
   language: string
   submittedBy: string
   createdAt?: Date | string
+  intent?: string
+  courseCode?: string | null
+  courseName?: string | null
 }
 
 export type ProjectUpdateInput = {
@@ -277,6 +319,9 @@ export type ProjectUpdateInput = {
   language?: Prisma.StringFieldUpdateOperationsInput | string
   submittedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  intent?: Prisma.StringFieldUpdateOperationsInput | string
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectUncheckedUpdateInput = {
@@ -287,6 +332,9 @@ export type ProjectUncheckedUpdateInput = {
   language?: Prisma.StringFieldUpdateOperationsInput | string
   submittedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  intent?: Prisma.StringFieldUpdateOperationsInput | string
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectCreateManyInput = {
@@ -297,6 +345,9 @@ export type ProjectCreateManyInput = {
   language: string
   submittedBy: string
   createdAt?: Date | string
+  intent?: string
+  courseCode?: string | null
+  courseName?: string | null
 }
 
 export type ProjectUpdateManyMutationInput = {
@@ -307,6 +358,9 @@ export type ProjectUpdateManyMutationInput = {
   language?: Prisma.StringFieldUpdateOperationsInput | string
   submittedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  intent?: Prisma.StringFieldUpdateOperationsInput | string
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectUncheckedUpdateManyInput = {
@@ -317,6 +371,9 @@ export type ProjectUncheckedUpdateManyInput = {
   language?: Prisma.StringFieldUpdateOperationsInput | string
   submittedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  intent?: Prisma.StringFieldUpdateOperationsInput | string
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectCountOrderByAggregateInput = {
@@ -327,6 +384,9 @@ export type ProjectCountOrderByAggregateInput = {
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  intent?: Prisma.SortOrder
+  courseCode?: Prisma.SortOrder
+  courseName?: Prisma.SortOrder
 }
 
 export type ProjectMaxOrderByAggregateInput = {
@@ -337,6 +397,9 @@ export type ProjectMaxOrderByAggregateInput = {
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  intent?: Prisma.SortOrder
+  courseCode?: Prisma.SortOrder
+  courseName?: Prisma.SortOrder
 }
 
 export type ProjectMinOrderByAggregateInput = {
@@ -347,6 +410,9 @@ export type ProjectMinOrderByAggregateInput = {
   language?: Prisma.SortOrder
   submittedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  intent?: Prisma.SortOrder
+  courseCode?: Prisma.SortOrder
+  courseName?: Prisma.SortOrder
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -355,6 +421,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 
@@ -367,6 +437,9 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   language?: boolean
   submittedBy?: boolean
   createdAt?: boolean
+  intent?: boolean
+  courseCode?: boolean
+  courseName?: boolean
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -377,6 +450,9 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   language?: boolean
   submittedBy?: boolean
   createdAt?: boolean
+  intent?: boolean
+  courseCode?: boolean
+  courseName?: boolean
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -387,6 +463,9 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   language?: boolean
   submittedBy?: boolean
   createdAt?: boolean
+  intent?: boolean
+  courseCode?: boolean
+  courseName?: boolean
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectScalar = {
@@ -397,9 +476,12 @@ export type ProjectSelectScalar = {
   language?: boolean
   submittedBy?: boolean
   createdAt?: boolean
+  intent?: boolean
+  courseCode?: boolean
+  courseName?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "githubUrl" | "language" | "submittedBy" | "createdAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "githubUrl" | "language" | "submittedBy" | "createdAt" | "intent" | "courseCode" | "courseName", ExtArgs["result"]["project"]>
 
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
@@ -412,6 +494,9 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     language: string
     submittedBy: string
     createdAt: Date
+    intent: string
+    courseCode: string | null
+    courseName: string | null
   }, ExtArgs["result"]["project"]>
   composites: {}
 }
@@ -842,6 +927,9 @@ export interface ProjectFieldRefs {
   readonly language: Prisma.FieldRef<"Project", 'String'>
   readonly submittedBy: Prisma.FieldRef<"Project", 'String'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
+  readonly intent: Prisma.FieldRef<"Project", 'String'>
+  readonly courseCode: Prisma.FieldRef<"Project", 'String'>
+  readonly courseName: Prisma.FieldRef<"Project", 'String'>
 }
     
 

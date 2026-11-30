@@ -12,11 +12,11 @@ export async function POST(request: NextRequest) {
   try {
     const body: unknown = await request.json();
     if (!body || typeof body !== "object") return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-    const { email, password } = body as Record<string, unknown>;
-    if (typeof email !== "string" || email.length > 320 || typeof password !== "string" || password.length > 128) {
-      return NextResponse.json({ error: "Email and password are required." }, { status: 400 });
+    const { username, email, password } = body as Record<string, unknown>;
+    if (typeof username !== "string" || username.length > 100 || typeof email !== "string" || email.length > 320 || typeof password !== "string" || password.length > 128) {
+      return NextResponse.json({ error: "Username, email, and password are required." }, { status: 400 });
     }
-    const result = await authService.register(email, password);
+    const result = await authService.register(username, email, password);
     const response = NextResponse.json({ user: result.user }, { status: 201 });
     response.cookies.set("sumn_session", result.session.token, {
       httpOnly: true,
@@ -27,8 +27,11 @@ export async function POST(request: NextRequest) {
     });
     return response;
   } catch (error) {
+    if (error && typeof error === "object" && "code" in error && error.code === "P2002") {
+      return NextResponse.json({ error: "That email or username is already taken." }, { status: 409 });
+    }
     const message = error instanceof Error ? error.message : "Unable to create account.";
-    const conflict = message.includes("already exists");
+    const conflict = message.includes("already exists") || message.includes("already taken");
     return NextResponse.json({ error: message }, { status: conflict ? 409 : 400 });
   }
 }

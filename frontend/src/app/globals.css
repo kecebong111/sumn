@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --background: #10110f;
-  --surface: #171916;
-  --surface-raised: #1d201c;
-  --foreground: #f0f0e9;
-  --muted: #a4a79e;
-  --subtle: #777c72;
-  --line: #30352d;
-  --accent: #c6ed72;
-  --accent-ink: #17200b;
+  color-scheme: light;
+  --background: #eaf3e9;
+  --surface: #fff9e9;
+  --surface-raised: #f7f0d9;
+  --foreground: #173b32;
+  --muted: #456255;
+  --subtle: #536b5d;
+  --line: #a1b7a3;
+  --accent: #225b50;
+  --accent-ink: #fff9e9;
 }
 
 @theme inline {
@@ -40,13 +40,16 @@ body {
 
 a,
 button,
-input,
 select {
   cursor: pointer;
 }
 
-input,
-select {
+button:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+input {
   cursor: text;
 }
 
@@ -56,7 +59,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #17463e;
   outline-offset: 3px;
 }
 

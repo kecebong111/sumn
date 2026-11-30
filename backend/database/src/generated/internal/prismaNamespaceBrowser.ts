@@ -77,7 +77,10 @@ export const ProjectScalarFieldEnum = {
   githubUrl: 'githubUrl',
   language: 'language',
   submittedBy: 'submittedBy',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  intent: 'intent',
+  courseCode: 'courseCode',
+  courseName: 'courseName'
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
@@ -85,6 +88,7 @@ export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeo
 
 export const UserScalarFieldEnum = {
   id: 'id',
+  username: 'username',
   email: 'email',
   passwordHash: 'passwordHash',
   createdAt: 'createdAt'
@@ -117,4 +121,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

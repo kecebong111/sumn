@@ -5,4 +5,7 @@ export type Project = {
   githubUrl: string;
   language: string;
   submittedBy: string;
+  intent: string;
+  courseCode: string | null;
+  courseName: string | null;
 };

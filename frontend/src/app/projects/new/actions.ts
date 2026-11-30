@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { headers } from "next/headers";
 
 export async function submitProject(formData: FormData) {
-  const fields = ["name", "description", "githubUrl", "language"] as const;
+  const fields = ["name", "description", "githubUrl", "language", "intent", "courseCode", "courseSemester"] as const;
   const project = Object.fromEntries(fields.map((field) => [field, String(formData.get(field) ?? "")]));
 
   try {

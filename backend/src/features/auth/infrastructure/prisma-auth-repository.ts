@@ -8,8 +8,12 @@ export class PrismaAuthRepository implements AuthRepository {
     return this.prisma.user.findUnique({ where: { email } });
   }
 
-  createUser(email: string, passwordHash: string) {
-    return this.prisma.user.create({ data: { email, passwordHash } });
+  findUserByUsername(username: string) {
+    return this.prisma.user.findUnique({ where: { username } });
+  }
+
+  createUser(username: string, email: string, passwordHash: string) {
+    return this.prisma.user.create({ data: { username, email, passwordHash } });
   }
 
   async createSession(id: string, userId: string, expiresAt: Date) {
@@ -19,7 +23,7 @@ export class PrismaAuthRepository implements AuthRepository {
   findSession(id: string) {
     return this.prisma.session.findUnique({
       where: { id },
-      select: { expiresAt: true, user: { select: { id: true, email: true } } },
+      select: { expiresAt: true, user: { select: { id: true, username: true } } },
     });
   }
 

@@ -16,13 +16,19 @@ model Project {
   language    String   @db.VarChar(50)
   submittedBy String   @db.VarChar(100)
   createdAt   DateTime @default(now())
+  intent      String   @default("SHOWCASE") @db.VarChar(30)
+  courseCode  String?  @db.VarChar(30)
+  courseName  String?  @db.VarChar(160)
 
   @@index([language])
+  @@index([courseCode])
+  @@index([intent])
   @@index([createdAt])
 }
 
 model User {
   id           String    @id @default(cuid())
+  username     String    @unique @db.VarChar(30)
   email        String    @unique @db.VarChar(320)
   passwordHash String    @db.VarChar(255)
   createdAt    DateTime  @default(now())

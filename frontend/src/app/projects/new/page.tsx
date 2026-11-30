@@ -2,6 +2,8 @@ import Link from "next/link";
 import { submitProject } from "./actions";
 import { headers, cookies } from "next/headers";
 import { LogoutButton } from "@/features/auth/presentation/logout-button";
+import { projectIntents } from "@/features/projects/domain/courses";
+import { CoursePicker } from "@/features/projects/presentation/course-picker";
 
 const fields = [
   { name: "name", label: "Project name", placeholder: "e.g. Campus navigation app", maxLength: 100 },
@@ -16,36 +18,43 @@ export default async function NewProjectPage({ searchParams }: PageProps<"/proje
   const host = (await headers()).get("host");
   const apiUrl = process.env.API_URL ?? (host?.includes("localhost") ? "http://localhost:4000" : "http://127.0.0.1:4000");
   const authResponse = await fetch(`${apiUrl}/api/auth/me`, { headers: { cookie: cookieHeader }, cache: "no-store" }).catch(() => null);
-  const session = authResponse?.ok ? await authResponse.json() as { user: { email: string } | null } : null;
+  const session = authResponse?.ok ? await authResponse.json() as { user: { username: string } | null } : null;
 
   return (
-    <main className="min-h-screen bg-[#10110f] px-5 py-10 text-[#f0f0e9] sm:py-16">
-      <div className="mx-auto max-w-2xl">
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-[#a4a79e] transition-colors hover:text-white">Back to projects</Link>
-        <div className="mt-8 border-b border-[#30352d] pb-7">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c6ed72]">Community project index</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.05em]">Submit a project</h1>
-          <p className="mt-3 text-sm leading-6 text-[#a4a79e]">Share an open-source repository with the UGM computer science community.</p>
+    <main className="min-h-screen bg-[#eaf3e9] px-5 py-10 text-[#173b32] sm:py-16">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-[#dbc991] bg-[#fff9e9] p-6 shadow-[0_18px_60px_rgba(47,83,69,0.12)] sm:p-9">
+        <Link href="/" className="inline-flex min-h-11 items-center text-sm font-medium text-[#456255] hover:text-[#8d482e]">Back to projects</Link>
+        <div className="mt-5 border-b border-[#d5c58f] pb-7">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8d482e]">Community project index</p>
+          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.05em] text-[#17463e]">Share what you&apos;re building</h1>
+          <p className="mt-3 text-sm leading-6 text-[#456255]">Add an open-source project for the UGM computer science community.</p>
         </div>
 
-        {error ? <p className="mt-6 border border-[#6b3933] bg-[#211513] px-4 py-3 text-sm text-[#f0b6a9]" role="alert">{error}</p> : null}
+        {error ? <p className="mt-6 border border-[#b77557] bg-[#fff0e3] px-4 py-3 text-sm text-[#713c2d]" role="alert">{error}</p> : null}
 
-        {session?.user ? <><div className="mt-6 flex items-center justify-between border border-[#30352d] bg-[#171916] px-4 py-3 text-sm"><span className="text-[#a4a79e]">Submitting as <strong className="font-medium text-[#f0f0e9]">{session.user.email}</strong></span><LogoutButton /></div><form action={submitProject} className="mt-7 space-y-5">
+        {session?.user ? <><div className="mt-6 flex items-center justify-between border border-[#a1b7a3] bg-[#e8f1e8] px-4 py-3 text-sm"><span className="text-[#456255]">Submitting as <strong className="font-semibold text-[#17463e]">{session.user.username}</strong></span><LogoutButton /></div><form action={submitProject} className="mt-7 space-y-5">
           {fields.map((field) => (
             <div key={field.name}>
-              <label htmlFor={field.name} className="mb-2 block text-sm font-medium">{field.label}</label>
-              <input id={field.name} name={field.name} placeholder={field.placeholder} maxLength={field.maxLength} required className="h-12 w-full rounded-md border border-[#3a4036] bg-[#171916] px-3.5 text-sm text-[#f0f0e9] placeholder:text-[#777c72] transition-colors hover:border-[#59614f] focus:border-[#c6ed72] focus:outline-none focus:ring-1 focus:ring-[#c6ed72]" />
+              <label htmlFor={field.name} className="mb-2 block text-sm font-medium text-[#244d43]">{field.label}</label>
+              <input id={field.name} name={field.name} placeholder={field.placeholder} maxLength={field.maxLength} required className="h-12 w-full rounded-lg border border-[#637e69] bg-[#fffdf4] px-3.5 text-sm text-[#173b32] placeholder:text-[#536b5d] hover:border-[#315e50] focus:border-[#17463e] focus:outline-none focus:ring-2 focus:ring-[#4b8067]" />
             </div>
           ))}
+          <CoursePicker />
           <div>
-            <label htmlFor="description" className="mb-2 block text-sm font-medium">Short description</label>
-            <textarea id="description" name="description" placeholder="What does the project do, and how can others contribute?" minLength={10} maxLength={5000} required rows={5} className="w-full resize-y rounded-md border border-[#3a4036] bg-[#171916] px-3.5 py-3 text-sm leading-6 text-[#f0f0e9] placeholder:text-[#777c72] transition-colors hover:border-[#59614f] focus:border-[#c6ed72] focus:outline-none focus:ring-1 focus:ring-[#c6ed72]" />
+            <label htmlFor="intent" className="mb-2 block text-sm font-medium text-[#244d43]">What are you looking for?</label>
+            <select id="intent" name="intent" required defaultValue="SHOWCASE" className="h-12 w-full rounded-lg border border-[#637e69] bg-[#fffdf4] px-3.5 text-sm text-[#173b32] hover:border-[#315e50] focus:border-[#17463e] focus:outline-none focus:ring-2 focus:ring-[#4b8067]">
+              {projectIntents.map((intent) => <option key={intent.value} value={intent.value}>{intent.label}</option>)}
+            </select>
           </div>
-          <div className="flex flex-col gap-3 border-t border-[#30352d] pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-sm text-xs leading-5 text-[#858a80]">Listings must link to a public GitHub repository.</p>
-            <button type="submit" className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#c6ed72] px-5 text-sm font-semibold text-[#17200b] transition-colors hover:bg-[#d7f69a] active:bg-[#b6df5d]">Add to directory</button>
+          <div>
+            <label htmlFor="description" className="mb-2 block text-sm font-medium text-[#244d43]">Short description</label>
+            <textarea id="description" name="description" placeholder="What does it do, and how can others contribute?" minLength={10} maxLength={5000} required rows={5} className="w-full resize-y rounded-lg border border-[#637e69] bg-[#fffdf4] px-3.5 py-3 text-sm leading-6 text-[#173b32] placeholder:text-[#536b5d] hover:border-[#315e50] focus:border-[#17463e] focus:outline-none focus:ring-2 focus:ring-[#4b8067]" />
           </div>
-        </form></> : <p className="mt-7 border border-[#30352d] bg-[#171916] px-5 py-5 text-sm leading-6 text-[#a4a79e]">Log in with a registered account to submit a project. <Link href="/login?next=%2Fprojects%2Fnew" className="font-medium text-[#c6ed72] underline-offset-4 hover:underline">Log in</Link></p>}
+          <div className="flex flex-col gap-3 border-t border-[#d5c58f] pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-sm text-xs leading-5 text-[#536b5d]">Listings must link to a public GitHub repository.</p>
+            <button type="submit" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#225b50] px-5 text-sm font-semibold text-[#fff9e9] transition-colors hover:bg-[#17463e] active:bg-[#123a33]">Add to directory</button>
+          </div>
+        </form></> : <p className="mt-7 border border-[#a1b7a3] bg-[#e8f1e8] px-5 py-5 text-sm leading-6 text-[#456255]">Log in with a registered account to submit a project. <Link href="/login?next=%2Fprojects%2Fnew" className="font-semibold text-[#8d482e] underline decoration-[#c68b43] underline-offset-4 hover:text-[#633821]">Log in</Link></p>}
       </div>
     </main>
   );

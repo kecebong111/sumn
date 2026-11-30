@@ -19,6 +19,14 @@ function validateCredentials(email: string, password: string) {
   return normalizedEmail;
 }
 
+function validateUsername(username: string) {
+  const normalizedUsername = username.trim().toLowerCase();
+  if (!/^[a-z0-9_]{3,30}$/.test(normalizedUsername)) {
+    throw new Error("Username must be 3–30 characters using letters, numbers, or underscores.");
+  }
+  return normalizedUsername;
+}
+
 export function createAuthService(repository: AuthRepository) {
   async function issueSession(userId: string) {
     const token = randomBytes(32).toString("base64url");
@@ -28,11 +36,13 @@ export function createAuthService(repository: AuthRepository) {
   }
 
   return {
-    async register(email: string, password: string) {
+    async register(username: string, email: string, password: string) {
+      const normalizedUsername = validateUsername(username);
       const normalizedEmail = validateCredentials(email, password);
       if (await repository.findUserByEmail(normalizedEmail)) throw new Error("An account with this email already exists.");
-      const user = await repository.createUser(normalizedEmail, await hash(password));
-      return { user: { id: user.id, email: user.email }, session: await issueSession(user.id) };
+      if (await repository.findUserByUsername(normalizedUsername)) throw new Error("That username is already taken.");
+      const user = await repository.createUser(normalizedUsername, normalizedEmail, await hash(password));
+      return { user: { id: user.id, username: user.username }, session: await issueSession(user.id) };
     },
     async login(email: string, password: string) {
       if (typeof password !== "string" || password.length < 1 || password.length > 128) {
@@ -41,7 +51,7 @@ export function createAuthService(repository: AuthRepository) {
       const normalizedEmail = email.trim().toLowerCase();
       const user = await repository.findUserByEmail(normalizedEmail);
       if (!user || !(await verify(user.passwordHash, password))) throw new Error("Email or password is incorrect.");
-      return { user: { id: user.id, email: user.email }, session: await issueSession(user.id) };
+      return { user: { id: user.id, username: user.username }, session: await issueSession(user.id) };
     },
     async getSession(token: string) {
       const session = await repository.findSession(sessionId(token));
