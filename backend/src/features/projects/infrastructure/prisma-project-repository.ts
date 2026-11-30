@@ -1,0 +1,31 @@
+import type { PrismaClient } from "@repo/database/client";
+import type { Project } from "@repo/database/client";
+import type { ProjectRepository } from "../domain/project-repository.js";
+
+export class PrismaProjectRepository implements ProjectRepository {
+  constructor(private readonly prisma: PrismaClient) {}
+
+  async list(filters: { query?: string; language?: string }) {
+    const query = filters.query?.trim();
+    const language = filters.language?.trim();
+    const projects = await this.prisma.project.findMany({
+      where: {
+        ...(query ? { OR: [
+          { name: { contains: query, mode: "insensitive" } },
+          { description: { contains: query, mode: "insensitive" } },
+          { language: { contains: query, mode: "insensitive" } },
+        ] } : {}),
+        ...(language && language !== "All languages" ? { language: { equals: language, mode: "insensitive" } } : {}),
+      },
+      orderBy: { createdAt: "desc" },
+    });
+
+    return projects.map(({ id, name, description, githubUrl, language, submittedBy }: Project) => ({
+      id, name, description, githubUrl, language, submittedBy,
+    }));
+  }
+
+  async create(project: Omit<import("../domain/project.js").Project, "id">) {
+    return this.prisma.project.create({ data: project });
+  }
+}

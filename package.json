@@ -1,0 +1,16 @@
+{
+  "name": "sumn",
+  "private": true,
+  "packageManager": "pnpm@11.13.1",
+  "scripts": {
+    "dev": "pnpm --dir frontend dev & pnpm --dir backend dev & wait",
+    "dev:web": "pnpm --dir frontend dev",
+    "dev:api": "pnpm --dir backend dev",
+    "build": "pnpm --dir frontend build && pnpm --dir backend build",
+    "lint": "pnpm --dir frontend lint",
+    "typecheck": "pnpm --dir frontend typecheck && pnpm --dir backend typecheck",
+    "db:generate": "pnpm --dir backend db:generate",
+    "db:migrate": "pnpm --filter @repo/database exec prisma migrate dev --name init",
+    "db:seed": "pnpm --dir backend db:seed"
+  }
+}

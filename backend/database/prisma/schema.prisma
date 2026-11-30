@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String   @db.VarChar(100)
+  description String   @db.Text
+  githubUrl   String   @db.VarChar(500)
+  language    String   @db.VarChar(50)
+  submittedBy String   @db.VarChar(100)
+  createdAt   DateTime @default(now())
+
+  @@index([language])
+  @@index([createdAt])
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique @db.VarChar(320)
+  passwordHash String    @db.VarChar(255)
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
